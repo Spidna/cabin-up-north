@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmme3675tb7os"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_egid5"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_egid5")
