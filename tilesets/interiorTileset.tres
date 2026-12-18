@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://blb08ihdec1yr"]
+
+[ext_resource type="Texture2D" uid="uid://dvureabt21uvs" path="res://images/Tilesets/TilesetInterior.png" id="1_tfgn6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d4qq7"]
+texture = ExtResource("1_tfgn6")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+0:0/0/terrain = 0
+1:0/0 = 0
+1:0/0/terrain = 0
+2:0/0 = 0
+2:0/0/terrain = 0
+0:1/0 = 0
+0:1/0/terrain = 0
+6:0/0 = 0
+7:0/0 = 0
+3:0/size_in_atlas = Vector2i(3, 2)
+3:0/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_d4qq7")

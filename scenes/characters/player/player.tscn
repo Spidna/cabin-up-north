@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://qvpb3err5rv6"]
+
+[ext_resource type="Texture2D" uid="uid://dvureabt21uvs" path="res://images/Tilesets/TilesetInterior.png" id="1_7uws0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t61fv"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_686vu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t61fv")
+}],
+"loop": true,
+"name": &"idleDown",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idleLeft",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idleRight",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idleUp",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"walkDown",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"walkLeft",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"walkRight",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"walkUp",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hss88"]
+radius = 15.0
+height = 48.0
+
+[node name="Player" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_686vu")
+animation = &"idleDown"
+autoplay = "idleDown"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_hss88")

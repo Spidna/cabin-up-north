@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://bkp5ahik1g3v6"]
-
-[node name="TestScene" type="Node2D"]
-
-[node name="Node2D" type="Node2D" parent="."]
