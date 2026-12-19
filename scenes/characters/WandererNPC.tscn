@@ -1,19 +1,41 @@
-[gd_scene load_steps=5 format=3 uid="uid://cnx8aiqmk30vw"]
+[gd_scene load_steps=8 format=3 uid="uid://cnx8aiqmk30vw"]
 
 [ext_resource type="PackedScene" uid="uid://dmme3675tb7os" path="res://scenes/characters/IdleNPC.tscn" id="1_olh24"]
+[ext_resource type="Script" uid="uid://cxxmlmc3hhmmc" path="res://scripts/stateMachine/stateController.gd" id="2_564ex"]
 [ext_resource type="Script" uid="uid://dcgarr31uplny" path="res://scripts/stateMachine/nodeFiniteStateMachine.gd" id="2_l4cte"]
 [ext_resource type="Script" uid="uid://btken08r34n80" path="res://scripts/stateMachine/idleHorizontal.gd" id="3_fp7sg"]
 [ext_resource type="Script" uid="uid://cd8fkws26d6h5" path="res://scripts/stateMachine/idleDown.gd" id="4_n0hnh"]
+[ext_resource type="Script" uid="uid://cc8qvoh1314rr" path="res://scripts/stateMachine/idleUp.gd" id="5_jjh5q"]
+[ext_resource type="Script" uid="uid://1j54vbjci1ov" path="res://scripts/stateMachine/walkHorizontal.gd" id="6_orl66"]
 
 [node name="CharacterName" instance=ExtResource("1_olh24")]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1"]
+[node name="StateController" type="Node" parent="." index="2" node_paths=PackedStringArray("nodeFiniteStateMachine")]
+script = ExtResource("2_564ex")
+averagePatience = null
+nodeFiniteStateMachine = NodePath("../StateMachine")
 
-[node name="StateMachine" type="Node" parent="." index="2"]
+[node name="StateMachine" type="Node" parent="." index="3"]
 script = ExtResource("2_l4cte")
 
-[node name="IdleHorizontal" type="Node" parent="StateMachine" index="0"]
+[node name="IdleHorizontal" type="Node" parent="StateMachine" index="0" node_paths=PackedStringArray("characterBody", "animatedSprite")]
 script = ExtResource("3_fp7sg")
+characterBody = NodePath("../..")
+animatedSprite = NodePath("../../AnimatedSprite2D")
 
-[node name="IdleDown" type="Node" parent="StateMachine" index="1"]
+[node name="IdleDown" type="Node" parent="StateMachine" index="1" node_paths=PackedStringArray("characterBody", "animatedSprite")]
 script = ExtResource("4_n0hnh")
+characterBody = NodePath("../..")
+animatedSprite = NodePath("../../AnimatedSprite2D")
+
+[node name="IdleUp" type="Node" parent="StateMachine" index="2" node_paths=PackedStringArray("characterBody", "animatedSprite")]
+script = ExtResource("5_jjh5q")
+characterBody = NodePath("../..")
+animatedSprite = NodePath("../../AnimatedSprite2D")
+
+[node name="WalkHorizontal" type="Node" parent="StateMachine" index="3"]
+script = ExtResource("6_orl66")
+
+[node name="WalkDown" type="Node" parent="StateMachine" index="4"]
+
+[node name="WalkUp" type="Node" parent="StateMachine" index="5"]

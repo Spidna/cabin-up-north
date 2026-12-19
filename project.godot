@@ -30,6 +30,11 @@ window/ios/allow_high_refresh_rate=false
 
 project/assembly_name="Cabin Up North"
 
+[global_group]
+
+Player=""
+NPC=""
+
 [input]
 
 walkUp={

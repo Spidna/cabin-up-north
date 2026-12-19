@@ -17,6 +17,7 @@ func on_physics_process(delta : float):
 	velocity.x = x
 	velocity.y = y
 	animatedSprite.play("idleUp")
+	characterBody.move_and_slide()
 
 func enter():
 	pass
